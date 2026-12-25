@@ -138,4 +138,12 @@ def ℳ' : Model where
 -- Challenge
 
 -- It is not true that, for all A, we can prove that "later A implies A"
-theorem futureIsNotNow : (∀ A, Proof (◇ A ⇒ A)) → False := sorry
+theorem futureIsNotNow : (∀ A, Proof (◇ A ⇒ A)) → False := by
+  intro h
+  -- soundness (ℳ : Model) (h : Proof A) : valid ℳ A := by
+  have hvalid := soundness ℳ' (h itRains)
+  simp[valid, sat, itRains] at hvalid
+  have time_less : ℳ'.lt (.four_pm) (.five_pm) := Before.fourbeforefive
+  have h_true : IsTrue (ℳ'.truth_p .five_pm) := IsTrue.yes
+  have h45 := hvalid .four_pm .five_pm time_less h_true
+  cases h45
